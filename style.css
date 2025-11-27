@@ -1,0 +1,133 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f7ff;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #d38123;
+    color: white;
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.header-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.header-container h1 {
+    font-size: 20px;
+}
+
+.menu {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-header {
+    background-color: #ffcd39;
+    color: #d38123;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-header:hover {
+    background-color: #000000;
+    transform: translateY(-2px);
+}
+
+
+main {
+    max-width: 1000px;
+    margin: 100px auto 30px auto;
+    padding: 10px;
+}
+
+
+.form-section {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.form-section h2 {
+    margin-bottom: 15px;
+    color: #d38123;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+form input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #cfd9ff;
+}
+
+form button {
+    background: #e59539;
+    padding: 12px;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+form button:hover {
+    background: #d38123;
+}
+
+.table-section {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+}
+
+.table-section h2 {
+    margin-bottom: 20px;
+    color: #d38123;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #d38123;
+    color: white;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #dce3ff;
+    text-align: center;
+}
+
+tbody tr:nth-child(even) {
+    background: #f1f5ff;
+}
+
+tbody tr:hover {
+    background: #e6edff;
+}

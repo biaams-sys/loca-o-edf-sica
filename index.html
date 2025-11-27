@@ -1,0 +1,100 @@
+<!DOCTYPE html> 
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Equipamentos - Educação Física</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <h1>Sistema de Locação – Educação Física</h1>
+        <nav class="menu">
+            <a href="index.html" class="btn-header">Equipamentos</a>
+            <a href="alunos.html" class="btn-header">Alunos</a>
+            <a href="locacao.html" class="btn-header">Locações</a>
+        </nav>
+    </div>
+</header>
+
+
+<main>
+    <section class="form-section">
+        <h2>Cadastrar Equipamento</h2>
+
+        <form>
+            <label>Nome do Equipamento:</label>
+            <input type="text" placeholder="Ex.: Bola de Futebol">
+
+            <label>Categoria:</label>
+            <input type="text" placeholder="Ex.: Bolas">
+
+            <label>Quantidade em Estoque:</label>
+            <input type="number" min="0" placeholder="Ex.: 10">
+
+            <button type="button">Cadastrar</button>
+        </form>
+    </section>
+    
+    <section class="table-section">
+        <h2>Equipamentos Cadastrados</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Categoria</th>
+                    <th>Quantidade em Estoque</th>
+                    <th>Total de Locações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Bola de Futebol</td>
+                    <td>Bolas</td>
+                    <td>12</td>
+                    <td>3</td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Corda de Pular</td>
+                    <td>Acessórios</td>
+                    <td>8</td>
+                    <td>1</td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Cones (kit 10)</td>
+                    <td>Treino</td>
+                    <td>5</td>
+                    <td>1</td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>Coletes (P/M/G)</td>
+                    <td>Uniformes</td>
+                    <td>24</td>
+                    <td>2</td>
+                </tr>
+
+                <tr>
+                    <td>5</td>
+                    <td>Rede de Vôlei</td>
+                    <td>Redes</td>
+                    <td>2</td>
+                    <td>1</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+</main>
+
+</body>
+</html>

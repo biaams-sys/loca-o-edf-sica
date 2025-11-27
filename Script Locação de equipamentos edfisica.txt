@@ -1,0 +1,88 @@
+Script Locação de equipamentos da educação física
+
+DROP DATABASE IF EXISTS edfisicalocacao;
+
+CREATE DATABASE edfisicalocacao;
+
+USE edfisicalocacao;
+
+CREATE TABLE equipamentos (
+    id_equipamento INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    categoria VARCHAR(100) NOT NULL,
+    quantidade INT
+);
+
+CREATE TABLE alunos (
+    id_aluno INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    turma VARCHAR(100)
+);
+
+CREATE TABLE locacao (
+    id_locacao INT PRIMARY KEY AUTO_INCREMENT,
+    data_locacao DATE NOT NULL,
+    data_devolucao DATE NOT NULL,
+    id_aluno INT,
+    FOREIGN KEY (id_aluno) REFERENCES alunos(id_aluno),
+    id_equipamento INT,
+    FOREIGN KEY (id_equipamento) REFERENCES equipamentos(id_equipamento)
+);
+
+
+--------------------------------------------------------------------------
+
+Dados para o script
+
+INSERT INTO equipamentos (nome, categoria, quantidade) VALUES
+('Bola de Basquete', 'Bolas', 10),
+('Cones de Treinamento', 'Agilidade', 20),
+('Coletes Coloridos', 'Coletes', 15),
+('Rede de Vôlei', 'Redes', 5);
+
+
+INSERT INTO alunos (nome, turma) VALUES
+('Ana Silva', '9A'),
+('Bruno Costa', '8B'),
+('Carla Souza', '9A'),
+('Daniel Oliveira', '7C');
+
+INSERT INTO locacao (data_locacao, data_devolucao, id_aluno, id_equipamento) VALUES
+('2023-10-26', '2023-10-27', 1, 1), 
+('2023-10-26', '2023-10-28', 2, 2), 
+('2023-10-27', '2023-10-28', 3, 3), 
+('2023-10-28', '2023-10-29', 4, 4);
+
+--------------------------------------------------------------------------
+
+total de locação por categoria
+
+SELECT equipamentos.categoria,
+       COUNT(locacao.id_locacao) AS total_locacoes
+FROM locacao
+JOIN equipamentos
+    ON locacao.id_equipamento = equipamentos.id_equipamento
+GROUP BY equipamentos.categoria;
+--------------------------------------------------------------------------
+total de locação por aluno
+
+SELECT alunos.nome AS nome_aluno,
+       COUNT(locacao.id_locacao) AS total_locacoes
+FROM locacao
+JOIN alunos
+    ON locacao.id_aluno = alunos.id_aluno
+GROUP BY alunos.nome;
+--------------------------------------------------------------------------
+total de locações por equipamento
+
+SELECT equipamentos.nome AS nome_equipamento,
+       COUNT(locacao.id_locacao) AS total_locacoes
+FROM locacao
+JOIN equipamentos
+    ON locacao.id_equipamento = equipamentos.id_equipamento
+GROUP BY equipamentos.nome;
+
+
+
+
+
